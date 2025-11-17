@@ -346,7 +346,7 @@ def test_email_address_invalid(invalid):
 
 def test_email_address_normalization():
     addr = EmailAddress("  USER@GMAIL.COM  ")
-    # print(addr)
+    print(addr)
     assert addr.address == "user@gmail.com"
 
 
@@ -355,8 +355,7 @@ def test_email_address_normalization():
 
 def test_email_address_masking():
     addr = EmailAddress("user@gmail.com")
-    # print(addr)
-    assert addr.address == "us***@gmail.com"
+    assert addr.masked == "us***@gmail.com"
 
 
 def test_clean_data_and_prepare():
